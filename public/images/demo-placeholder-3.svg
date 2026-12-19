@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#ecfdf5"/>
+  <rect x="160" y="120" width="480" height="270" rx="14" fill="#ffffff" stroke="#0e7c66" stroke-width="4"/>
+  <line x1="340" y1="120" x2="340" y2="390" stroke="#0e7c66" stroke-width="3"/>
+  <line x1="160" y1="255" x2="640" y2="255" stroke="#0e7c66" stroke-width="3"/>
+  <text x="400" y="455" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#0f2942" text-anchor="middle">DEMO PLACEHOLDER PHOTO — FLOOR VIEW</text>
+</svg>
