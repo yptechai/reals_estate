@@ -4,6 +4,8 @@ import "./globals.css";
 import { I18nProvider } from "@/shared/i18n/provider";
 import { isValidLocale, LOCALE_COOKIE_NAME } from "@/shared/i18n";
 import { SiteHeader } from "@/shared/components/site-header";
+import { SectionSubNav } from "@/shared/components/section-sub-nav";
+import { MobileBottomNav } from "@/shared/components/mobile-bottom-nav";
 import { SiteFooter } from "@/shared/components/site-footer";
 
 export const metadata: Metadata = {
@@ -23,11 +25,13 @@ export default async function RootLayout({
 
   return (
     <html lang={initialLocale}>
-      <body className="min-h-screen flex flex-col bg-canvas text-ink">
+      <body className="min-h-screen flex flex-col bg-canvas text-ink pb-16 md:pb-0">
         <I18nProvider initialLocale={initialLocale}>
           <SiteHeader />
+          <SectionSubNav />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <MobileBottomNav />
         </I18nProvider>
       </body>
     </html>

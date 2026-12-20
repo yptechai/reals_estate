@@ -139,7 +139,60 @@ export default function AdminInvoicesPage() {
         )}
       </Card>
 
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+      {/* Mobile card view */}
+      <div className="space-y-3 md:hidden">
+        {invoices.length === 0 ? (
+          <Card className="text-center text-sm text-ink-muted">No invoices generated yet.</Card>
+        ) : (
+          invoices.map((inv) => (
+            <Card key={inv.id} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-mono text-xs font-bold text-ink">{inv.number}</p>
+                  <p className="text-xs text-ink-secondary mt-0.5">
+                    <Badge tone="neutral">{inv.partyType}</Badge> {inv.partyName}
+                  </p>
+                </div>
+                <Badge tone={inv.status === "PAID" ? "verified" : "warn"}>{inv.status}</Badge>
+              </div>
+              <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 p-2.5 text-xs">
+                <div>
+                  <p className="text-ink-muted">Base</p>
+                  <p className="font-medium text-ink">{formatInrFromPaise(inv.baseAmountPaise)}</p>
+                </div>
+                <div>
+                  <p className="text-ink-muted">GST</p>
+                  <p className="font-medium text-ink">{formatInrFromPaise(inv.gstAmountPaise)}</p>
+                </div>
+                <div>
+                  <p className="text-ink-muted">Total</p>
+                  <p className="font-bold text-primary">{formatInrFromPaise(inv.totalPaise)}</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <a
+                  href={`/api/invoices/${inv.id}/pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-xs font-semibold text-ink min-h-[44px]"
+                >
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  Download PDF
+                </a>
+                {inv.status !== "PAID" && (
+                  <Button size="sm" variant="accent" className="flex-1 min-h-[44px]" onClick={() => markPaid(inv.id)}>
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    Mark Paid
+                  </Button>
+                )}
+              </div>
+            </Card>
+          ))
+        )}
+      </div>
+
+      {/* Desktop table view */}
+      <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface md:block">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-line bg-muted/60 text-xs uppercase text-ink-muted">
             <tr>

@@ -29,7 +29,22 @@ export default function AdminAuditLogPage() {
         </Link>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-surface">
+      {/* Mobile card view */}
+      <div className="mt-6 space-y-3 md:hidden">
+        {logs.map((log) => (
+          <div key={log.id} className="rounded-xl border border-line bg-surface p-3.5 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-ink">{log.action}</span>
+              <Badge tone="neutral">{log.actorRole}</Badge>
+            </div>
+            <p className="text-ink-muted">{formatIstDateTime(log.createdAt)} · <span className="font-mono">{log.actorId}</span></p>
+            <p className="font-mono text-[11px] text-ink-secondary">{log.entity}:{log.entityId}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop table view */}
+      <div className="mt-6 hidden overflow-x-auto rounded-xl border border-line bg-surface md:block">
         <table className="w-full text-left text-xs">
           <thead className="border-b border-line bg-muted/60 uppercase text-ink-muted">
             <tr>

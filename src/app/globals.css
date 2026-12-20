@@ -53,6 +53,12 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Smooth horizontal touch scrolling for tab bars on mobile */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 a:focus-visible,

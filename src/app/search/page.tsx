@@ -219,16 +219,16 @@ function SearchPageInner() {
             Verified checklist passed only
           </label>
 
-          <form onSubmit={saveCurrentSearch} className="flex flex-wrap items-center gap-2">
+          <form onSubmit={saveCurrentSearch} className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <input
               type="email"
               required
               value={alertEmail}
               onChange={(e) => setAlertEmail(e.target.value)}
               placeholder="Email for new match alerts"
-              className="rounded-lg border border-line-strong px-3 py-2 text-xs tap-target"
+              className="w-full sm:w-56 rounded-lg border border-line-strong px-3 py-2 text-xs tap-target"
             />
-            <Button type="submit" size="sm" variant="secondary">
+            <Button type="submit" size="sm" variant="secondary" className="w-full sm:w-auto min-h-[44px]">
               <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
               Save Search
             </Button>

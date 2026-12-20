@@ -15,28 +15,28 @@ export default function HomePage() {
         {dict.home.demoBanner}
       </div>
 
-      <section className="rounded-2xl bg-primary px-6 py-10 text-white sm:px-12 sm:py-16">
-        <Badge tone="verified" className="mb-4 bg-white/15 text-emerald-100 border-white/20">
+      <section className="rounded-2xl bg-primary px-5 py-8 text-white sm:px-12 sm:py-16">
+        <Badge tone="verified" className="mb-3 bg-white/15 text-emerald-100 border-white/20">
           {dict.home.eyebrow}
         </Badge>
-        <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="max-w-3xl text-2xl font-bold leading-tight tracking-tight sm:text-5xl">
           {dict.home.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-lg">
           {dict.home.subtitle}
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
           <Link
             href="/search"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white hover:opacity-95 transition-opacity min-h-[48px]"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white hover:opacity-95 transition-opacity min-h-[48px]"
           >
             {dict.home.ctaSearch}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/login?role=SELLER"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white hover:bg-white/20 transition-colors min-h-[48px]"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white hover:bg-white/20 transition-colors min-h-[48px]"
           >
             {dict.home.ctaSell}
           </Link>
